@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211746">
+<title>Meu Controle Financeiro</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#211746">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Financeiro">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<style>
+:root{--ink:#19152d;--muted:#77738a;--purple:#5631a7;--purple2:#7952d6;--orange:#ef710d;--green:#16865b;--red:#c83c42;--bg:#f5f4fa;--line:#e7e4ef;--card:#fff;--shadow:0 8px 24px #24164a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:88px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(135deg,#21183f,#352365 60%,#5631a7);color:#fff;padding:18px 18px 26px;border-radius:0 0 26px 26px}
+.status{display:flex;justify-content:space-between;font-size:12px;opacity:.8;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#9a72f1,#5a31b4);display:grid;place-items:center;font-size:25px;box-shadow:0 6px 18px #120c2b66}
+.brand h1{font-size:19px;line-height:1.2;margin:0}.brand p{margin:4px 0 0;color:#d6cfee;font-size:12px}
+.container{max-width:650px;margin:auto;padding:0 16px}
+.datebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 12px;color:#eae5fa;font-size:13px}
+.risk{background:#8d293f;border:1px solid #c64d64;border-radius:30px;padding:7px 11px;font-weight:700;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#2a1e50,#422775);color:#fff;border:1px solid #9d7be9;border-radius:22px;padding:19px;box-shadow:0 12px 28px #2d1b5830}
+.hero-head{display:flex;justify-content:space-between;gap:14px;align-items:center}.hero h2{margin:0 0 4px;font-size:22px}.hero p{margin:0;color:#d5cbea;font-size:13px}
+.totals{display:flex;gap:24px;margin:18px 0;font-size:14px}.totals strong{font-size:17px;display:block;margin-top:4px}
+.streak{width:92px;height:92px;border-radius:50%;border:8px solid #2fb58c;border-left-color:#246b70;display:grid;place-content:center;text-align:center;flex-shrink:0}.streak b{font-size:27px}.streak span{font-size:11px}
+.note{width:100%;border:1px solid #8c70cb;background:#ffffff16;border-radius:13px;color:white;padding:12px;margin:3px 0 14px;outline:none}.note::placeholder{color:#d2c8e7}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:13px;padding:13px 12px;font-weight:750}.btn-green{background:linear-gradient(135deg,#20a878,#08784f);color:white}.btn-orange{background:linear-gradient(135deg,#ff8a1c,#e75a00);color:white}.btn-purple{background:linear-gradient(135deg,#7548d0,#4c269d);color:#fff}.btn-light{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.section{margin-top:24px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}.section-title h2{font-size:19px;margin:0}.section-title button{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;font-weight:650;color:var(--ink)}
+.money-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.money-card,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow)}
+.money-card small{color:var(--muted);font-weight:650}.money-card strong{display:block;font-size:25px;margin:7px 0}.money-card p{font-size:12px;line-height:1.45;color:var(--muted);margin:0}.money-card.saved{background:#e8f7ef;border-color:#9ed8b8}
+.quick{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:9px;margin-top:12px}.quick button{min-height:65px;font-size:13px}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:12px}.summary strong{font-size:26px}.summary small{color:var(--muted)}.progress{height:9px;border-radius:20px;background:#e9e7ef;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#7b53d7,#24a978);width:0}
+.debt-total{background:#fff1f1;border:1px solid #f0caca;border-radius:16px;padding:15px;margin-bottom:10px}.debt-total strong{font-size:27px;color:#b82f36;display:block}.debt-total small{color:#765e62}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0;padding-bottom:0}.item-top{display:flex;justify-content:space-between;gap:12px}.item h3{font-size:15px;margin:0 0 5px}.item p{font-size:13px;color:var(--muted);margin:4px 0;line-height:1.45}.pill{display:inline-block;font-size:11px;font-weight:750;color:#a72c32;background:#ffe4e4;border-radius:20px;padding:4px 9px;margin-top:5px}
+.box-progress{height:8px;background:#eeecf3;border-radius:20px;margin:10px 0 7px;overflow:hidden}.box-progress span{height:100%;display:block;background:#7650cb}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -6px 24px #21183f10}
+.tab{border:0;background:transparent;color:#77738a;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:12px;min-width:58px}.tab span:first-child{font-size:20px}.tab.active{background:#eee8fc;color:#4f2a9e}
+.view{display:none}.view.active{display:block}
+.form{display:grid;gap:10px}.form label{font-size:12px;color:var(--muted);font-weight:700}.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);margin-top:5px}.form button{margin-top:4px}
+.modal{position:fixed;inset:0;background:#160f2c88;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modal.open{display:flex}.sheet{background:#fff;width:min(100%,520px);border-radius:22px;padding:20px;max-height:90vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet h2{font-size:19px;margin:0}.close{border:0;background:#f1eff6;border-radius:50%;width:34px;height:34px;font-size:20px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+@media(min-width:600px){.container{padding:0 22px}.top{padding-left:max(18px,calc((100% - 610px)/2));padding-right:max(18px,calc((100% - 610px)/2))}.quick button{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="status"><span id="clock">12:25 ◐</span><span>●●●  Wi-Fi　▰</span></div>
+  <div class="brand"><div class="logo">▥</div><div><h1>Controle Financeiro</h1><p>Gaste com consciência. Conquiste suas metas.</p></div></div>
+</header>
+<main class="container">
+  <div class="view active" id="home">
+    <div class="datebar"><span id="today">Sábado, 05/12/2026</span><span class="risk">⚠ Dia de risco</span></div>
+    <section class="hero">
+      <div class="hero-head"><div><h2>Ponto das 23h</h2><p>Registre seu gasto do dia.</p></div><div class="streak"><b id="streak">0</b><span>dias seguidos</span></div></div>
+      <div class="totals"><div>Hoje<strong id="todayTotal">R$ 16,85</strong></div><div>No mês<strong id="monthTotal">R$ 16,85</strong></div></div>
+      <input class="note" id="dayNote" placeholder="✎  Resumo do dia (opcional)">
+      <div class="actions"><button class="btn btn-green" onclick="markZero()">✓ &nbsp; Zero hoje</button><button class="btn btn-orange" onclick="markDay()">◎ &nbsp; Bater o ponto</button></div>
+    </section>
+    <section class="section">
+      <div class="section-title"><h2>◈ Seu dinheiro</h2><button onclick="correctBalances()">Corrigir saldos</button></div>
+      <div class="money-grid">
+        <div class="money-card"><small>Saldo livre</small><strong id="freeBalance">R$ 82,15</strong><p>É o que pode gastar.<br>Até o próximo pagamento.</p></div>
+        <div class="money-card saved"><small>▣ Saldo separado</small><strong id="savedBalance">R$ 0,00</strong><p>Guardado nas caixinhas.<br>Dinheiro das suas metas.</p></div>
+      </div>
+      <div class="quick"><button class="btn btn-purple" onclick="openModal('expense')">＋ Lançar gasto</button><button class="btn btn-light" onclick="openModal('income')">↓ Entrou dinheiro</button><button class="btn btn-light" onclick="openModal('urge')">✧ Vontade...</button></div>
+    </section>
+    <section class="section">
+      <div class="section-title"><h2>▦ Gastos fixos do mês</h2><button onclick="showView('fixed')">Ver lista →</button></div>
+      <div class="card"><div class="summary"><div><strong id="fixedTotal">R$ 1.997,82</strong> <small>/ mês</small></div><small id="fixedPaid">Pagos: R$ 0,00</small></div><p style="font-size:13px;color:var(--muted);margin:7px 0 0" id="fixedLeft">Faltam R$ 1.997,82</p><div class="progress"><span id="fixedProgress"></span></div></div>
+    </section>
+    <section class="section">
+      <div class="section-title"><h2>▱ Dívidas</h2><button onclick="openModal('debt')">＋ Nova dívida</button></div>
+      <div class="debt-total"><small>Total em dívidas</small><strong id="debtTotal">R$ 31.051,95</strong><small>À vista com desconto: <b id="discountTotal">R$ 14.410,22</b></small></div>
+      <div class="card" id="homeDebts"></div>
+    </section>
+    <section class="section">
+      <div class="section-title"><h2>▤ Caixinhas</h2><button onclick="showView('boxes')">Ver todas →</button></div><div class="card" id="homeBoxes"></div>
+    </section>
+  </div>
+
+  <div class="view" id="boxes">
+    <section class="section"><div class="section-title"><h2>Caixinhas — suas metas</h2><button onclick="openModal('box')">＋ Nova</button></div><div class="card" id="allBoxes"></div></section>
+  </div>
+  <div class="view" id="debts">
+    <section class="section"><div class="section-title"><h2>Minhas dívidas</h2><button onclick="openModal('debt')">＋ Nova dívida</button></div><div class="debt-total"><small>Total em dívidas</small><strong id="debtTotal2">R$ 31.051,95</strong><small>À vista com desconto: <b id="discountTotal2">R$ 14.410,22</b></small></div><div class="card" id="allDebts"></div></section>
+  </div>
+  <div class="view" id="fixed">
+    <section class="section"><div class="section-title"><h2>Gastos fixos</h2><button onclick="openModal('fixed')">＋ Adicionar</button></div><div class="card" id="allFixed"></div></section>
+  </div>
+  <div class="view" id="reports">
+    <section class="section"><div class="section-title"><h2>Resumo financeiro</h2></div><div class="money-grid"><div class="money-card"><small>Gastos neste mês</small><strong id="reportSpent">R$ 16,85</strong><p>Total lançado neste mês</p></div><div class="money-card"><small>Entradas neste mês</small><strong id="reportIncome">R$ 0,00</strong><p>Dinheiro recebido</p></div></div><div class="card" style="margin-top:12px"><h3>Últimos lançamentos</h3><div id="transactions"></div></div></section>
+  </div>
+</main>
+<nav class="tabs">
+ <button class="tab active" data-view="home" onclick="showView('home')"><span>⌂</span>Início</button>
+ <button class="tab" data-view="boxes" onclick="showView('boxes')"><span>▱</span>Caixinhas</button>
+ <button class="tab" data-view="debts" onclick="showView('debts')"><span>▤</span>Dívidas</button>
+ <button class="tab" data-view="reports" onclick="showView('reports')"><span>▥</span>Relatórios</button>
+ <button class="tab" data-view="fixed" onclick="showView('fixed')"><span>•••</span>Mais</button>
+</nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheet-head"><h2 id="modalTitle">Novo lançamento</h2><button class="close" onclick="closeModal()">×</button></div><form class="form" id="modalForm" onsubmit="saveForm(event)"><div id="formFields"></div><button class="btn btn-purple" type="submit">Salvar</button></form></div></div>
+<script>
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const parse=v=>Number(String(v).replace(/\./g,'').replace(',','.'))||0;
+const seed={
+ free:82.15, saved:0, fixed:[{name:'Aluguel',amount:500,paid:0},{name:'Itáu — empréstimo (parcela 47 de 59)',amount:313.82,paid:0},{name:'Outros gastos fixos',amount:1184,paid:0}],
+ debts:[{name:'Detran-GO (documentação do Palio)',amount:7785.99,discount:0,paid:0,note:'Documentação urgente, transferência pendente.'},{name:'Itaú — empréstimo (parcela 47 de 59)',amount:3765.84,discount:0,paid:0,note:'12 parcelas de R$ 313,82 — já está nos gastos fixos do mês.'},{name:'Nubank — cartão de crédito',amount:19500.12,discount:14410.22,paid:0,note:'Valor informado no controle original.'}],
+ boxes:[{name:'Aluguel atrasado (dezembro)',goal:420,saved:0,note:'Além do aluguel normal de R$ 500. Pagar quando entrar o adiantamento/férias.'},{name:'Lataria do Palio',goal:2000,saved:0,note:'Orçamento estimado: ~R$ 2.000. O carro é prioridade — é sua ferramenta de trabalho.'},{name:'Documentação / Detran',goal:7785.99,saved:0,note:'Meta igual ao débito do Detran-GO.'}],
+ tx:[{type:'expense',name:'Gasto registrado anteriormente',amount:16.85,date:new Date().toISOString().slice(0,10)}], streak:0, lastDay:''
+};
+let data;try{data=JSON.parse(localStorage.getItem('controleFinanceiroV1'))||seed}catch(e){data=seed}
+function save(){localStorage.setItem('controleFinanceiroV1',JSON.stringify(data));render()}
+function sum(a,k){return a.reduce((s,x)=>s+Number(x[k]||0),0)}
+function render(){
+ document.getElementById('freeBalance').textContent=brl(data.free);document.getElementById('savedBalance').textContent=brl(data.saved);
+ const now=new Date(),ym=now.toISOString().slice(0,7),today=now.toISOString().slice(0,10);
+ const spent=data.tx.filter(t=>t.type==='expense'&&t.date.startsWith(ym)).reduce((s,t)=>s+t.amount,0),income=data.tx.filter(t=>t.type==='income'&&t.date.startsWith(ym)).reduce((s,t)=>s+t.amount,0),todaySpent=data.tx.filter(t=>t.type==='expense'&&t.date===today).reduce((s,t)=>s+t.amount,0);
+ document.getElementById('todayTotal').textContent=brl(todaySpent);document.getElementById('monthTotal').textContent=brl(spent);document.getElementById('streak').textContent=data.streak||0;
+ const ft=sum(data.fixed,'amount'),fp=sum(data.fixed,'paid');document.getElementById('fixedTotal').textContent=brl(ft);document.getElementById('fixedPaid').textContent='Pagos: '+brl(fp);document.getElementById('fixedLeft').textContent='Faltam '+brl(Math.max(0,ft-fp));document.getElementById('fixedProgress').style.width=(ft?Math.min(100,fp/ft*100):0)+'%';
+ const dt=sum(data.debts,'amount'),disc=sum(data.debts,'discount');['debtTotal','debtTotal2'].forEach(id=>document.getElementById(id).textContent=brl(dt));['discountTotal','discountTotal2'].forEach(id=>document.getElementById(id).textContent=brl(disc));
+ document.getElementById('homeDebts').innerHTML=data.debts.slice(0,2).map(debtHTML).join('')||'<div class="empty">Nenhuma dívida cadastrada.</div>';
+ document.getElementById('allDebts').innerHTML=data.debts.map(debtHTML).join('')||'<div class="empty">Nenhuma dívida cadastrada.</div>';
+ document.getElementById('homeBoxes').innerHTML=data.boxes.slice(0,2).map(boxHTML).join('')||'<div class="empty">Crie sua primeira caixinha.</div>';
+ document.getElementById('allBoxes').innerHTML=data.boxes.map(boxHTML).join('')||'<div class="empty">Crie sua primeira caixinha.</div>';
+ document.getElementById('allFixed').innerHTML=data.fixed.map((x,i)=>`<div class="item"><div class="item-top"><div><h3>${esc(x.name)}</h3><p>${brl(x.paid)} pagos de ${brl(x.amount)}</p></div><button class="btn btn-light" onclick="payFixed(${i})">Pagar</button></div></div>`).join('')||'<div class="empty">Nenhum gasto fixo.</div>';
+ document.getElementById('reportSpent').textContent=brl(spent);document.getElementById('reportIncome').textContent=brl(income);
+ document.getElementById('transactions').innerHTML=data.tx.slice().reverse().slice(0,12).map(t=>`<div class="item"><div class="item-top"><div><h3>${esc(t.name)}</h3><p>${t.date}</p></div><b style="color:${t.type==='income'?'#16865b':'#c83c42'}">${t.type==='income'?'+':'−'} ${brl(t.amount)}</b></div></div>`).join('')||'<div class="empty">Sem lançamentos.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function debtHTML(d){return `<div class="item"><div class="item-top"><div><h3>${esc(d.name)}</h3><p>Falta ${brl(Math.max(0,d.amount-d.paid))} de ${brl(d.amount)}</p><span class="pill">Ativa</span><p>${esc(d.note||'')}</p></div></div><div class="item-top"><small>À vista: ${brl(d.discount||0)}</small><button class="btn btn-light" onclick="editDebt(${data.debts.indexOf(d)})">Editar</button></div></div>`}
+function boxHTML(b){let pct=b.goal?Math.min(100,b.saved/b.goal*100):0;return `<div class="item"><div class="item-top"><div><h3>${esc(b.name)}</h3><p>${brl(b.saved)} de ${brl(b.goal)} · ${pct.toFixed(0)}%</p></div><button class="btn btn-light" onclick="moveBox(${data.boxes.indexOf(b)})">Guardar / tirar</button></div><div class="box-progress"><span style="width:${pct}%"></span></div><p>${esc(b.note||'')}</p></div>`}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===id));window.scrollTo(0,0)}
+function openModal(type){let fields='',title='';const field=(label,name,placeholder='',kind='text')=>`<label>${label}<input name="${name}" type="${kind}" placeholder="${placeholder}" ${kind==='number'?'step="0.01" min="0"':''} required></label>`;
+ if(type==='expense'||type==='income'){title=type==='expense'?'Lançar gasto':'Registrar entrada';fields=field('Descrição','name','Ex.: mercado')+field('Valor (R$)','amount','0,00','number')+`<label>Data<input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required></label>`}
+ if(type==='debt'){title='Nova dívida';fields=field('Nome da dívida','name','Ex.: cartão')+field('Valor total (R$)','amount','0,00','number')+field('Valor à vista com desconto (R$)','discount','0,00','number')+`<label>Observação<textarea name="note"></textarea></label>`}
+ if(type==='box'){title='Nova caixinha';fields=field('Nome da meta','name','Ex.: viagem')+field('Valor da meta (R$)','goal','0,00','number')+`<label>Observação<textarea name="note"></textarea></label>`}
+ if(type==='fixed'){title='Novo gasto fixo';fields=field('Descrição','name','Ex.: internet')+field('Valor mensal (R$)','amount','0,00','number')}
+ if(type==='urge'){title='Antes de gastar';fields='<p style="color:#686477;font-size:14px">É uma compra necessária ou pode esperar? Registre o valor que está pensando em gastar para ver o impacto no seu saldo.</p>'+field('O que você quer comprar?','name','Descreva')+field('Valor (R$)','amount','0,00','number')}
+ document.getElementById('modalTitle').textContent=title;document.getElementById('formFields').innerHTML=fields;document.getElementById('modalForm').dataset.type=type;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function saveForm(e){e.preventDefault();const f=new FormData(e.target),v=Object.fromEntries(f.entries()),amount=Number(v.amount||0);
+ const type=e.target.dataset.type;
+ if(type==='expense'||type==='income'){data.tx.push({type,name:v.name,amount,date:v.date});data.free+=type==='income'?amount:-amount}
+ if(type==='debt')data.debts.push({name:v.name,amount,discount:Number(v.discount||0),paid:0,note:v.note||''});
+ if(type==='box')data.boxes.push({name:v.name,goal:Number(v.goal),saved:0,note:v.note||''});
+ if(type==='fixed')data.fixed.push({name:v.name,amount,paid:0});
+ if(type==='urge'){alert('Saldo livre atual: '+brl(data.free)+'. Se comprar, sobrariam '+brl(data.free-amount)+'.');closeModal();return}
+ closeModal();save()}
+function markDay(){data.streak=(data.lastDay===new Date().toISOString().slice(0,10)?data.streak:(data.streak||0)+1);data.lastDay=new Date().toISOString().slice(0,10);save();alert('Ponto registrado!')}
+function markZero(){data.streak=(data.lastDay===new Date().toISOString().slice(0,10)?data.streak:(data.streak||0)+1);data.lastDay=new Date().toISOString().slice(0,10);document.getElementById('dayNote').value='Dia sem gastos';save();alert('Dia sem gastos registrado!')}
+function correctBalances(){let a=prompt('Informe o saldo livre correto (R$):',String(data.free).replace('.',','));if(a!==null){data.free=parse(a);save()}}
+function moveBox(i){let b=data.boxes[i];let a=prompt(`Quanto deseja guardar? Use valor negativo para retirar. Saldo atual: ${brl(b.saved)}`,'0,00');if(a===null)return;let n=parse(a);if(n>data.free){alert('Saldo livre insuficiente.');return}if(b.saved+n<0){alert('A caixinha não tem esse saldo.');return}b.saved+=n;data.free-=n;data.saved=sum(data.boxes,'saved');save()}
+function payFixed(i){let x=data.fixed[i],a=prompt(`Quanto pagou de ${x.name}?`,String(x.amount-x.paid).replace('.',','));if(a===null)return;let n=parse(a);if(n>data.free){alert('Saldo livre insuficiente.');return}x.paid=Math.min(x.amount,x.paid+n);data.free-=n;save()}
+function editDebt(i){let d=data.debts[i],a=prompt('Valor já pago (R$):',String(d.paid).replace('.',','));if(a===null)return;d.paid=parse(a);save()}
+document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' ◐';
+document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("PWA offline indisponível:", err));
+  });
+}
+</script>
+
+</body></html>

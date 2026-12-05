@@ -1,0 +1,12 @@
+MEU CONTROLE FINANCEIRO — PWA
+
+COMO INSTALAR NO ANDROID:
+1. Publique todos os arquivos desta pasta em uma hospedagem HTTPS.
+2. Abra o endereço publicado no Chrome do Android.
+3. No menu ⋮, escolha "Instalar app" ou "Adicionar à tela inicial".
+4. Abra pelo ícone criado.
+
+IMPORTANTE:
+- PWA exige HTTPS (ou localhost durante desenvolvimento). Abrir index.html diretamente como arquivo não permite instalar como PWA.
+- Os dados financeiros ficam no armazenamento local do navegador/dispositivo. Não há sincronização entre aparelhos nesta versão.
+- O modo offline fica disponível depois do primeiro acesso online.
